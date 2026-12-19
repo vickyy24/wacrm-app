@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server'
-import { ACCESS_COOKIE, REFRESH_COOKIE } from '@/lib/auth/application-http'
+import { ACCESS_COOKIE, REFRESH_COOKIE, sameOrigin } from '@/lib/auth/application-http'
 
 const protectedPaths = [
   '/dashboard', '/inbox', '/contacts', '/pipelines', '/broadcasts',
@@ -13,6 +13,11 @@ function within(pathname: string, root: string): boolean {
 
 export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname
+  const cookieApi = ['/api/automations', '/api/flows', '/api/quick-replies', '/api/ai']
+  if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(request.method) &&
+      cookieApi.some(path => within(pathname, path)) && !sameOrigin(request)) {
+    return NextResponse.json({ error: 'Invalid origin' }, { status: 403 })
+  }
   const hasApplicationSession =
     request.cookies.has(ACCESS_COOKIE) || request.cookies.has(REFRESH_COOKIE)
 
