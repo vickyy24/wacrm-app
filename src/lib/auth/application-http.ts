@@ -1,3 +1,4 @@
+import { applicationOrigin } from './application-origin'
 import 'server-only'
 import { NextResponse, type NextRequest } from 'next/server'
 
@@ -7,8 +8,7 @@ export const REFRESH_COOKIE = 'wacrm_refresh'
 export function sameOrigin(request: NextRequest): boolean {
   const origin = request.headers.get('origin')
   if (!origin) return false
-  const expected = process.env.APP_AUTH_ISSUER
-  if (!expected) throw new Error('APP_AUTH_ISSUER is required')
+  const expected = applicationOrigin()
   if (origin === new URL(expected).origin) return true
   return process.env.NODE_ENV !== 'production' && origin === new URL(request.url).origin
 }

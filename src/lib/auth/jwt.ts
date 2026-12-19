@@ -1,3 +1,4 @@
+import { applicationOrigin } from './application-origin'
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto'
 
 const HEADER = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url')
@@ -23,13 +24,7 @@ function signingKey(): Buffer {
 }
 
 function issuer(): string {
-  const value = process.env.APP_AUTH_ISSUER
-  if (!value) throw new Error('APP_AUTH_ISSUER is required')
-  const url = new URL(value)
-  if (url.protocol !== 'https:' && !(process.env.NODE_ENV !== 'production' && url.hostname === 'localhost')) {
-    throw new Error('APP_AUTH_ISSUER must use HTTPS')
-  }
-  return url.origin
+  return applicationOrigin()
 }
 
 function signature(input: string): Buffer {
