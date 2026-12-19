@@ -205,6 +205,7 @@ class PostgresQuery implements PromiseLike<Result> {
   private returning = false
   private count = false
   private head = false
+  private signal?: AbortSignal
 
   constructor(private table: string, private run: Run) {}
 
@@ -243,6 +244,7 @@ class PostgresQuery implements PromiseLike<Result> {
     this.orders.push({ column, ascending: options?.ascending !== false, nullsFirst: options?.nullsFirst })
     return this
   }
+  abortSignal(signal: AbortSignal) { this.signal = signal; return this }
   limit(value: number) { this.maximum = value; return this }
   range(from: number, to: number) { this.offset = from; this.maximum = to - from + 1; return this }
   single() { this.cardinality = 'single'; return this }
@@ -299,7 +301,9 @@ class PostgresQuery implements PromiseLike<Result> {
             const total = await client.query<{ count: string }>('SELECT count(*) AS count FROM ' + table + ' t' + where, values)
             count = Number(total.rows[0].count)
           }
-          if (!this.head) {
+          if (this.head) {
+            await client.query('SELECT 1 FROM ' + table + ' t' + where + ' LIMIT 1', values)
+          } else {
             const args = [...values]
             const sql = 'SELECT ' + project + ' AS data FROM ' + table + ' t' + where +
               (order.length ? ' ORDER BY ' + order.join(', ') : '') +
@@ -363,7 +367,15 @@ class PostgresQuery implements PromiseLike<Result> {
     onfulfilled?: ((value: Result) => TResult1 | PromiseLike<TResult1>) | null,
     onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | null,
   ): PromiseLike<TResult1 | TResult2> {
-    return this.execute().then(onfulfilled, onrejected)
+    if (!this.signal) return this.execute().then(onfulfilled, onrejected)
+    const signal = this.signal
+    if (signal.aborted) return Promise.resolve(errorResult(new Error('Database request aborted'))).then(onfulfilled, onrejected)
+    let abort: () => void = () => {}
+    const aborted = new Promise<Result>(resolve => {
+      abort = () => resolve(errorResult(new Error('Database request aborted')))
+      signal.addEventListener('abort', abort, { once: true })
+    })
+    return Promise.race([this.execute(), aborted]).finally(() => signal.removeEventListener('abort', abort)).then(onfulfilled, onrejected)
   }
 }
 
