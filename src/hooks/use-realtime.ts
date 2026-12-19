@@ -74,11 +74,13 @@ export function useRealtime({
             onMessageRef.current?.({ eventType: "UPDATE", new: message, old: previous });
           }
         }
-        for (const conversation of currentConversations) {
-          const previous = seenConversations.get(conversation.id);
-          if (previous && JSON.stringify(previous) !== JSON.stringify(conversation)) {
-            onConversationRef.current?.({ eventType: "UPDATE", new: conversation, old: previous });
-          }
+      }
+      // An unseen row may be a new conversation or an update missed while disconnected.
+      // The inbox hydrates unknown conversations with their contact data.
+      for (const conversation of currentConversations) {
+        const previous = seenConversations.get(conversation.id);
+        if (!previous || JSON.stringify(previous) !== JSON.stringify(conversation)) {
+          onConversationRef.current?.({ eventType: "UPDATE", new: conversation, old: previous ?? {} });
         }
       }
       for (const row of currentMessages) seenMessages.set(row.id, row);

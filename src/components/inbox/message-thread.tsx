@@ -461,6 +461,54 @@ export function MessageThread({
     };
   }, [conversationId, resyncToken]);
 
+  // Delivery webhooks update existing messages after their creation time.
+  // Refresh visible outbound statuses independently of the new-message cursor.
+  const statusMessagesRef = useRef(messages);
+  const updateStatusRef = useRef(onUpdateMessage);
+  useEffect(() => {
+    statusMessagesRef.current = messages;
+    updateStatusRef.current = onUpdateMessage;
+  });
+  useEffect(() => {
+    if (!conversationId) return;
+    let cancelled = false;
+    let fetching = false;
+    const refresh = async () => {
+      if (fetching) return;
+      const pending = statusMessagesRef.current.filter((m) =>
+        m.conversation_id === conversationId && !isTempMessage(m) &&
+        m.sender_type !== "customer" && (m.status === "sent" || m.status === "delivered")
+      ).slice(-100);
+      if (!pending.length) return;
+      fetching = true;
+      try {
+        const { data, error } = await createClient().table("messages")
+          .select("id,status,error_code,error_title,error_details")
+          .eq("conversation_id", conversationId)
+          .in("id", pending.map((m) => m.id));
+        if (cancelled || error) return;
+        const previous = new Map(pending.map((m) => [m.id, m]));
+        for (const row of (data ?? []) as Message[]) {
+          const before = previous.get(row.id);
+          if (before && (row.status !== before.status || row.error_code !== before.error_code ||
+              row.error_title !== before.error_title || row.error_details !== before.error_details)) {
+            updateStatusRef.current(row.id, {
+              status: row.status, error_code: row.error_code,
+              error_title: row.error_title, error_details: row.error_details,
+            });
+          }
+        }
+      } catch {
+        // A later poll retries after a temporary network failure.
+      } finally {
+        fetching = false;
+      }
+    };
+    void refresh();
+    const timer = setInterval(() => void refresh(), 5_000);
+    return () => { cancelled = true; clearInterval(timer); };
+  }, [conversationId]);
+
   // Poll reactions for the currently visible conversation only.
   useEffect(() => {
     if (!conversationId) return;
