@@ -4,6 +4,7 @@ import type { PoolClient } from 'pg'
 import type { AuthorizedAccount } from '@/lib/auth/application-session'
 import { query, transaction } from './pool'
 import { withApplicationDataRole } from './app-data-context'
+import { encodeApplicationRpcValue } from './rpc-values'
 
 const TABLES = new Set([
   'account_invitations', 'accounts', 'ai_configs', 'ai_knowledge_chunks',
@@ -391,8 +392,7 @@ export function createApplicationPostgresClient(identity?: AuthorizedAccount | n
           throw new Error('Function is unavailable')
         }
         const params = Object.entries(args)
-        const values = params.map(([key, value]) => key.includes('embedding') && Array.isArray(value)
-          ? JSON.stringify(value) : value)
+        const values = params.map(([key, value]) => encodeApplicationRpcValue(name, key, value))
         const call = 'public.' + ident(name) + '(' +
           params.map(([key], i) => ident(key) + ' => $' + (i + 1)).join(', ') + ')'
         const signature = await query<{ returns_set: boolean }>(
