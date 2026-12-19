@@ -61,7 +61,7 @@ function SignupPageInner() {
       const response = await fetch("/api/app-auth/register", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email, password, fullName }),
+        body: JSON.stringify({ email, password, fullName, invitationToken: inviteToken }),
       });
       const body = await response.json().catch(() => ({}));
       if (!response.ok) {
@@ -85,6 +85,20 @@ function SignupPageInner() {
     setLoading(false);
   };
 
+  if (!inviteToken) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background px-4">
+        <Card className="w-full max-w-md border-border bg-card">
+          <CardHeader>
+            <CardTitle>Workspace invitation required</CardTitle>
+            <CardDescription>Ask your workspace administrator for an invitation link.</CardDescription>
+          </CardHeader>
+          <CardContent><Link href="/login" className="text-primary hover:text-primary/80">Sign in</Link></CardContent>
+        </Card>
+      </div>
+    );
+  }
+
   if (success) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -106,13 +120,7 @@ function SignupPageInner() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Link
-              href={
-                inviteToken
-                  ? `/login?invite=${encodeURIComponent(inviteToken)}`
-                  : "/login"
-              }
-            >
+            <Link href="/login">
               <Button
                 variant="outline"
                 className="w-full border-border text-muted-foreground hover:bg-muted hover:text-foreground"
