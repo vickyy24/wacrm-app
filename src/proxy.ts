@@ -13,7 +13,11 @@ function within(pathname: string, root: string): boolean {
 
 export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname
-  const cookieApi = ['/api/automations', '/api/flows', '/api/quick-replies', '/api/ai']
+  const cookieApi = [
+    '/api/automations', '/api/flows', '/api/quick-replies', '/api/ai', '/api/account',
+    '/api/invitations', '/api/whatsapp/config', '/api/whatsapp/templates',
+    '/api/whatsapp/broadcast', '/api/whatsapp/send', '/api/whatsapp/react',
+  ]
   if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(request.method) &&
       cookieApi.some(path => within(pathname, path)) && !sameOrigin(request)) {
     return NextResponse.json({ error: 'Invalid origin' }, { status: 403 })
