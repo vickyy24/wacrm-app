@@ -359,18 +359,20 @@ export async function POST(request: NextRequest) {
           const fields = Object.keys(row);
           if (fields.some((field) => !metadata.columns.has(field) || !IDENTIFIER.test(field))) throw new Error("Invalid values");
           const columnNames = [...fields];
-          const parameters: unknown[] = [identity.accountId, identity.userId];
+          const parameters: unknown[] = [];
           const placeholders = fields.map((field) => {
             parameters.push(row[field]);
             return `$${parameters.length}`;
           });
           if (metadata.columns.has("account_id")) {
             columnNames.push("account_id");
-            placeholders.push("$1");
+            parameters.push(identity.accountId);
+            placeholders.push('$' + parameters.length);
           }
           if (metadata.columns.has("user_id")) {
             columnNames.push("user_id");
-            placeholders.push("$2");
+            parameters.push(identity.userId);
+            placeholders.push('$' + parameters.length);
           }
           if (!columnNames.length) throw new Error("Invalid values");
           let sql = `INSERT INTO public.${quoteIdentifier(table)} (${columnNames.map(quoteIdentifier).join(", ")})
