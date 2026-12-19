@@ -80,7 +80,8 @@ export async function PATCH(request: NextRequest) {
   }
   try {
     const fields = inputFields(body)
-    if (Object.values(fields).some(value => value === undefined)) throw new Error('Invalid contact fields')
+    const updates = Object.entries(fields).filter((entry): entry is [string, string | null] => entry[1] !== undefined)
+    if (!updates.length) throw new Error('Invalid contact fields')
     const result = await withApplicationDataRole(identity, async client => {
       const current = await client.query<{ phone: string }>(
         'SELECT phone FROM public.contacts WHERE id = $1 AND account_id = $2',
@@ -89,11 +90,15 @@ export async function PATCH(request: NextRequest) {
       if (!current.rows[0]) return null
       if (fields.phone !== undefined && fields.phone !== current.rows[0].phone &&
           (!fields.phone || !parseInternationalPhone(fields.phone))) throw new Error('Invalid contact fields')
+      const values: unknown[] = [body.id, identity.accountId]
+      // Column names come exclusively from inputFields' fixed allowlist.
+      const assignments = updates.map(([column, value]) => {
+        values.push(value)
+        return column + ' = $' + values.length
+      })
       return client.query<{ id: string }>(
-        `UPDATE public.contacts SET name = $1,
-           phone = $2, email = $3, company = $4, updated_at = now()
-         WHERE id = $5 AND account_id = $6 RETURNING id`,
-        [fields.name, fields.phone, fields.email, fields.company, body.id, identity.accountId],
+        `UPDATE public.contacts SET ${assignments.join(', ')}, updated_at = now()
+         WHERE id = $1 AND account_id = $2 RETURNING id`, values,
       )
     })
     if (!result?.rows[0]) return NextResponse.json({ error: 'Contact not found' }, { status: 404 })
