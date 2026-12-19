@@ -1,39 +1,69 @@
 import 'server-only'
 import { createHash, randomBytes } from 'node:crypto'
-import { query, transaction } from '@/lib/db/pool'
+import { transaction } from '@/lib/db/pool'
 import { assertEmailConfigured, sendAuthEmail } from '@/lib/email/smtp'
 import { applicationOrigin } from './application-origin'
 import { normalizeLoginEmail } from './application-login'
+import { hashInviteToken } from './invitations'
 import { hashPassword } from './password'
 
 function confirmationUrl(token: string): string {
-  const issuer = applicationOrigin()
-  return new URL(`/auth/confirm?token=${encodeURIComponent(token)}`, issuer).toString()
+  return new URL(`/auth/confirm?token=${encodeURIComponent(token)}`, applicationOrigin()).toString()
 }
 
-export async function registerApplicationUser(emailInput: string, password: string, nameInput: string) {
-  assertEmailConfigured()
+export async function registerApplicationUser(
+  emailInput: string, password: string, nameInput: string, invitationToken: string,
+) {
+  if (!/^[A-Za-z0-9_-]{43}$/.test(invitationToken)) throw new Error('Invitation required or expired')
   const email = normalizeLoginEmail(emailInput)
   const fullName = nameInput.trim()
   if (!email || !fullName || fullName.length > 200) throw new Error('Invalid registration fields')
+  assertEmailConfigured()
   const passwordHash = await hashPassword(password)
-  const result = await query<{ id: string }>(
-    `INSERT INTO app_private.users (email, full_name, password_hash)
-     VALUES ($1, $2, $3) ON CONFLICT DO NOTHING RETURNING id`,
-    [email, fullName, passwordHash]
-  )
-  const user = result.rows[0] ?? (await query<{ id: string }>(
-    'SELECT id FROM app_private.users WHERE lower(email) = $1 AND email_verified_at IS NULL',
-    [email]
-  )).rows[0]
-  if (!user) return
   const token = randomBytes(32).toString('base64url')
-  await query(
-    `INSERT INTO app_private.email_tokens (user_id, purpose, token_hash, expires_at)
-     VALUES ($1, 'confirm', $2, now() + interval '24 hours')`,
-    [user.id, createHash('sha256').update(token).digest()]
-  )
-  await sendAuthEmail({ to: email, kind: 'confirm', actionUrl: confirmationUrl(token) })
+  const inviteHash = hashInviteToken(invitationToken)
+
+  const shouldSend = await transaction(async client => {
+    const invite = (await client.query<{
+      accepted_at: Date | null; accepted_by_user_id: string | null; valid: boolean
+    }>(
+      `SELECT accepted_at, accepted_by_user_id, expires_at > now() AS valid
+         FROM public.account_invitations WHERE token_hash = $1 FOR UPDATE`, [inviteHash],
+    )).rows[0]
+
+    let userId: string | undefined
+    if (invite?.accepted_at && invite.accepted_by_user_id) {
+      // A failed confirmation email can be retried without changing the password.
+      const pending = await client.query<{ id: string }>(
+        `SELECT id FROM app_private.users
+          WHERE id = $1 AND lower(email) = $2 AND email_verified_at IS NULL`,
+        [invite.accepted_by_user_id, email],
+      )
+      userId = pending.rows[0]?.id
+      if (!userId) throw new Error('Invitation required or expired')
+    } else {
+      if (!invite || !invite.valid) throw new Error('Invitation required or expired')
+      const created = await client.query<{ id: string }>(
+        `INSERT INTO app_private.users (email, full_name, password_hash)
+         VALUES ($1, $2, $3) ON CONFLICT DO NOTHING RETURNING id`, [email, fullName, passwordHash],
+      )
+      userId = created.rows[0]?.id
+      // An existing account must sign in and accept the invitation itself.
+      if (!userId) return false
+      await client.query(
+        "SELECT set_config('request.jwt.claim.sub', $1, true), set_config('request.jwt.claim.role', 'authenticated', true)",
+        [userId],
+      )
+      await client.query('SELECT public.redeem_invitation($1)', [inviteHash])
+    }
+    await client.query(
+      `INSERT INTO app_private.email_tokens (user_id, purpose, token_hash, expires_at)
+       VALUES ($1, 'confirm', $2, now() + interval '24 hours')`,
+      [userId, createHash('sha256').update(token).digest()],
+    )
+    return true
+  })
+  if (shouldSend) await sendAuthEmail({ to: email, kind: 'confirm', actionUrl: confirmationUrl(token) })
 }
 
 export async function confirmApplicationEmail(token: string): Promise<boolean> {

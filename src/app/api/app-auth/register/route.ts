@@ -10,7 +10,10 @@ export async function POST(request: NextRequest) {
   let body: unknown
   try { body = await request.json() } catch { return NextResponse.json({ error: 'Invalid request' }, { status: 400 }) }
   if (!body || typeof body !== 'object') return NextResponse.json({ error: 'Invalid request' }, { status: 400 })
-  const { email, password, fullName } = body as Record<string, unknown>
+  const { email, password, fullName, invitationToken } = body as Record<string, unknown>
+  if (typeof invitationToken !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(invitationToken)) {
+    return NextResponse.json({ error: 'A valid workspace invitation is required' }, { status: 403 })
+  }
   if (typeof email !== 'string' || typeof password !== 'string' || typeof fullName !== 'string') {
     return NextResponse.json({ error: 'Invalid request' }, { status: 400 })
   }
@@ -22,15 +25,15 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Too many attempts' }, { status: 429 })
   }
   try {
-    await registerApplicationUser(email, password, fullName)
+    await registerApplicationUser(email, password, fullName, invitationToken)
   } catch (error) {
-    if (error instanceof Error && error.message === 'Invalid registration fields') {
+    if (error instanceof Error && error.message === 'Invitation required or expired') {
+      return NextResponse.json({ error: 'A valid workspace invitation is required' }, { status: 403 })
+    }
+    if (error instanceof Error && (error.message === 'Invalid registration fields' || error.message.startsWith('Password must'))) {
       return NextResponse.json({ error: error.message }, { status: 400 })
     }
-    if (error instanceof Error && error.message.startsWith('Password must')) {
-      return NextResponse.json({ error: error.message }, { status: 400 })
-    }
-    console.error('[app-auth/register] registration failed', error)
+    console.error('[app-auth/register] registration failed', error instanceof Error ? error.message : 'unknown error')
     return NextResponse.json({ error: 'Registration is unavailable' }, { status: 503 })
   }
   return NextResponse.json({ ok: true, message: 'Check your email to confirm your account' })
