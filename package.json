@@ -30,7 +30,7 @@
   "packageManager": "npm@10.9.9",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/prepare-production-database.mjs && next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
@@ -40,9 +40,11 @@
     "test:watch": "vitest",
     "db:plan": "node --env-file-if-exists=.env.local scripts/deploy-migrations.mjs",
     "db:validate": "node --env-file-if-exists=.env.local scripts/validate-migrations-rollback.mjs",
-    "db:deploy": "node --env-file-if-exists=.env.local scripts/deploy-migrations.mjs --apply",
+    "db:deploy": "node --env-file-if-exists=.env.local scripts/prepare-production-database.mjs --apply",
     "account:create-owner": "node --env-file-if-exists=.env.local scripts/create-owner.mjs",
-    "secrets:reencrypt": "node scripts/require-node.mjs && node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file-if-exists=.env.local scripts/reencrypt-secrets.mts"
+    "secrets:reencrypt": "node scripts/require-node.mjs && node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file-if-exists=.env.local scripts/reencrypt-secrets.mts",
+    "db:manifest:check": "node scripts/migration-manifest.mjs",
+    "db:manifest:update": "node scripts/migration-manifest.mjs --update"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

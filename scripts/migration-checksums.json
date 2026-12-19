@@ -1,0 +1,286 @@
+{
+  "001": {
+    "name": "001_initial_schema.sql",
+    "sha256": "0a0a091ca0248e2f50f43273592e4dacb2830dbd5a78d1c21a1278bff6322a2f"
+  },
+  "002": {
+    "name": "002_pipelines_enhancements.sql",
+    "sha256": "ea4349df33f976094f213d50b32725d250ba8ceca82a89268b35e34c866d26e9"
+  },
+  "003": {
+    "name": "003_broadcast_recipient_wamid.sql",
+    "sha256": "d873ac192c657d7679b37c3cd2c33fe76d80c0fbb6d974b04e2aa9ac8b4d4736"
+  },
+  "004": {
+    "name": "004_contact_delete_set_null.sql",
+    "sha256": "f4bd7e04030761367cc9b99305d9298c6a01f803ff55e45dd1a00145433cecdf"
+  },
+  "005": {
+    "name": "005_broadcast_counts_incremental.sql",
+    "sha256": "1315889a482c391dbb795ab9355113b252e38b500f07cd359e8560de0873ded6"
+  },
+  "006": {
+    "name": "006_automations.sql",
+    "sha256": "83bb8320790fa1b921465a755202e0d7a3cd3c533b6be5371478cd631bd61185"
+  },
+  "007": {
+    "name": "007_automations_increment_counter.sql",
+    "sha256": "b7296c7b7a15a9c8a94a0df773040d2fc1431bb8a92ba7a018395fecb51bf24e"
+  },
+  "008": {
+    "name": "008_profile_avatars_storage.sql",
+    "sha256": "1ef15ebcc7effee5aad52ea99ea9191ce8fc9e0462b5dc329ffe449f652c8832"
+  },
+  "009": {
+    "name": "009_message_actions.sql",
+    "sha256": "b73e419e3f791472773f2b971d72caceeafb038a4ceaff6bfb9efb8427d2dc3f"
+  },
+  "010": {
+    "name": "010_flows.sql",
+    "sha256": "24d0a9a94b002a40908e07a42f35bf2c1edd3b2531000fb4d4193e93d6bd0c2e"
+  },
+  "011": {
+    "name": "011_profile_beta_features.sql",
+    "sha256": "94cf5e2bccaf869773145eb25aeafb66059fa670c02db6440457dad7fc46cb2d"
+  },
+  "012": {
+    "name": "012_flows_increment_counter.sql",
+    "sha256": "0c06dad55199804952ff82f4c10ba714f8fd4b449fa099174a20eca85a4c561d"
+  },
+  "013": {
+    "name": "013_whatsapp_config_phone_number_id_unique.sql",
+    "sha256": "c7d3e5f3cb2d8dd3c5e268096a95426c48210c7ab15e91e59ceefac3f037c332"
+  },
+  "014": {
+    "name": "014_message_templates_meta_integration.sql",
+    "sha256": "e04edd361ae09745aa59218ec51f5791e0329dee6260936c16e5c3ecf23c6667"
+  },
+  "015": {
+    "name": "015_whatsapp_config_registration.sql",
+    "sha256": "fdc54058896ae61cafafb0876b268375dcaff6f647776362e6d20f548fab4905"
+  },
+  "016": {
+    "name": "016_flow_media.sql",
+    "sha256": "50eeee0c19235b8838f28378385d1f7a08f6303078494db109b045caa2d8c3f6"
+  },
+  "017": {
+    "name": "017_account_sharing.sql",
+    "sha256": "3744ce2ec387e479c7f94354018d851712fa97f1d89bc507215e80c821d938e1"
+  },
+  "018": {
+    "name": "018_account_member_rpcs.sql",
+    "sha256": "c6abc7cc7ff845c6931e3f8f6ed1e3676cb9e8e2192bae2eb23cee8b8d161def"
+  },
+  "019": {
+    "name": "019_invitation_rpcs.sql",
+    "sha256": "605a64136f0e8a27bf2c80f4c91e486b19fc7c857f0e1884463659f5603be2a5"
+  },
+  "020": {
+    "name": "020_account_sharing_followups.sql",
+    "sha256": "b1cc4dbc056fd429d35413d56fb67a6702af33852e3e75670fe5f6d1cbf42f6e"
+  },
+  "021": {
+    "name": "021_account_default_currency.sql",
+    "sha256": "cd5d485664d91b734b60f673c1246bd01185843475815226f00e14126b57bbe7"
+  },
+  "022": {
+    "name": "022_contact_phone_dedup.sql",
+    "sha256": "8ec2f2f840dbc74fe60e811522619c6af0e6392610a9883ab01e8ffd045b2adf"
+  },
+  "023": {
+    "name": "023_chat_media.sql",
+    "sha256": "b1a87ad3c940ea23b0d31e95ac59eafd5f7b16452daa5c6f321c8a70b604c3f3"
+  },
+  "024": {
+    "name": "024_member_presence.sql",
+    "sha256": "d68f3b24b02d3dad841e79980d27c42686caad2da8a8e96d6a0b9bdfd41e4118"
+  },
+  "025": {
+    "name": "025_filter_contacts_by_tags.sql",
+    "sha256": "4ed7d01be52e096e7e67fca842b4f187e11402f1bb80f2dab05ccc5500ea5a26"
+  },
+  "026": {
+    "name": "026_api_keys.sql",
+    "sha256": "51121a46dfabae36ad2a122c4b3ac8c616fa6dd666da828070053d447571aac8"
+  },
+  "027": {
+    "name": "027_notifications.sql",
+    "sha256": "14e611ebfee2f217fe6e164f54297617a5569a84c8b11f5164b61cc9fc5c30ac"
+  },
+  "028": {
+    "name": "028_webhook_endpoints.sql",
+    "sha256": "25021bd4eef60cac4ba3208f248e07b3843a81da7d559f4d428242aefcf8c9ff"
+  },
+  "029": {
+    "name": "029_ai_reply.sql",
+    "sha256": "ead4776857cb40a2768c0c9100ef4648932a793e10ba5aaec26de66a2b14c00a"
+  },
+  "030": {
+    "name": "030_ai_knowledge.sql",
+    "sha256": "79cfd5a9d9de9a226b33bf4bc1d0d8d06a6a1aed1fe2be41bf8545bd3ba2f259"
+  },
+  "031": {
+    "name": "031_ai_reply_slot_grant.sql",
+    "sha256": "ee231d37400ed4369e907a818888f1099104421bb6103af78d8bb9d083a86001"
+  },
+  "032": {
+    "name": "032_fix_ai_knowledge_membership.sql",
+    "sha256": "7e243d3c7664cb95761879df2e329057dda694a6ee936fcd9dcd782224be002b"
+  },
+  "033": {
+    "name": "033_ai_reply_polish.sql",
+    "sha256": "3adcc2754a7211f942597c89c443be5025c7eda77fb83be2ccbdf903cf975c24"
+  },
+  "034": {
+    "name": "034_fix_profiles_update_rls.sql",
+    "sha256": "8499f532bfd1794845a424e06ead30057a32417609208b38db87e9b258d2a900"
+  },
+  "035": {
+    "name": "035_interactive_messages.sql",
+    "sha256": "62b065b1381dce4ccb2325f6b9cc23c573b8d06b976ed7e65dc0a93ec6d62c5d"
+  },
+  "036": {
+    "name": "036_conversation_contact_dedup.sql",
+    "sha256": "ee8bfbe3de13994c0bdf327d253b6c5f6f82480ce7d08a6f2b2a2c9e449cefcb"
+  },
+  "037": {
+    "name": "037_webhook_broadcast_reliability.sql",
+    "sha256": "a01651eeab1c9d404dced5ec405aad62cb732d7c622549faca58b4c6149a60ef"
+  },
+  "038": {
+    "name": "038_broadcast_resume.sql",
+    "sha256": "db0db47126fcfc028960152c9584d94a1e3541d14a344241c4e7792be84d1af8"
+  },
+  "039": {
+    "name": "039_inbound_media_mirror.sql",
+    "sha256": "44d54e06569a000ea823c2c9608fa8db18f97209cb34f6d6ffcbf8116edb20af"
+  },
+  "040": {
+    "name": "040_contact_business_scoped_user_id.sql",
+    "sha256": "21c6427b71eeb102c4c55847a89485128cf09bb418f9d12d495f2d43884b3632"
+  },
+  "041": {
+    "name": "041_fix_broadcast_contact_id_ambiguity.sql",
+    "sha256": "26f523367c5364880a78b951a7ceb041cbf53210051aaafdc17b89fb9fc93db8"
+  },
+  "042": {
+    "name": "042_message_failure_reason.sql",
+    "sha256": "41b2a200883d1446fda854dc778482c93afa32a5922b933941eec9a7d3868699"
+  },
+  "043": {
+    "name": "043_storage_scoped_select.sql",
+    "sha256": "fa19b0f1738681bc0441adc1af498a739ef5b15a08153bb3eb2d592fa6021621"
+  },
+  "044": {
+    "name": "044_internal_definer_grants.sql",
+    "sha256": "3fdd72f11df6b6f5eaa0d674b64e9196d3899a916a7e62591905ff385f4666be"
+  },
+  "045": {
+    "name": "045_automation_wait_for_reply.sql",
+    "sha256": "84ea1481ac6cfd624a5797668361e619d21b05d8d3e7adde61a3faecc9fedecc"
+  },
+  "046": {
+    "name": "046_ai_openai_compatible.sql",
+    "sha256": "5f0dac506450b1cbac098e56f836e4bb5bc777006a3995a315d906a7818849a9"
+  },
+  "047": {
+    "name": "047_account_membership_integrity.sql",
+    "sha256": "5a3d79618a3867d3138e74ce6ad53202d6ed4a82aec584e9712945e788bdbb13"
+  },
+  "048": {
+    "name": "048_quick_reply_content_matches_kind.sql",
+    "sha256": "a4500050a32a62a692b0b74b4968c841724577a81868d78e5ac1f763aad72246"
+  },
+  "049": {
+    "name": "049_broadcast_params_jsonb.sql",
+    "sha256": "c8e0af8fdf883464da398662761da440743e69f8fcc5abb274ccfcf2ccc53685"
+  },
+  "051": {
+    "name": "051_automation_pending_integrity.sql",
+    "sha256": "139e59fe0bafc8f362b663a86ad6c5eb9bf5fde1ee2bd47a39a07d3308537680"
+  },
+  "052": {
+    "name": "052_flow_run_integrity.sql",
+    "sha256": "5902399e0512a7f64504dc6d32fe53610055ada86fa155bcd740c40282e00be1"
+  },
+  "053": {
+    "name": "053_ai_reply_integrity.sql",
+    "sha256": "a96443b8ac7eadc581285653e6432331c42314b2a0de95874495e3e84db28167"
+  },
+  "054": {
+    "name": "054_webhook_status_integrity.sql",
+    "sha256": "8529bfe14ffea9b996db39d3a52e499472a7d949e1942a24805bb88b5b402676"
+  },
+  "055": {
+    "name": "055_authz_membership_holes.sql",
+    "sha256": "6163bdd2f1bb3843f90099e12b628e3c1a7ed648ad16298ce551b701ed584960"
+  },
+  "057": {
+    "name": "057_message_templates_account_unique.sql",
+    "sha256": "757771046f09a7dd73d20022d1d5322bf3ce9f1b3aa41f012d1e79c0ff4acfac"
+  },
+  "058": {
+    "name": "058_engine_race_gaps.sql",
+    "sha256": "a6dbd0817c51e848b3740e0524b4234c0487fdcc1f4bc7690f2025a139a80a19"
+  },
+  "059": {
+    "name": "059_dashboard_overview.sql",
+    "sha256": "5df27fde636862efdbf5b8ac627ae99c831e53605e86c46c4480c9c00c725c2f"
+  },
+  "060": {
+    "name": "060_inbound_unsupported_reason.sql",
+    "sha256": "9086b653503af7ac0166f265274a7a0d4627720a2a570bfa64f6b61f1b11d1f1"
+  },
+  "061": {
+    "name": "061_leave_account.sql",
+    "sha256": "d31aeaf5eb95ab365f8b45cbea8a5fda4804b19dbe9907d96769e27354bb5999"
+  },
+  "062": {
+    "name": "062_filter_contacts_by_phone_country.sql",
+    "sha256": "2449dbeb88ea70c84764a654ae167c203f68fdda5ca41a2395040433627e779d"
+  },
+  "063": {
+    "name": "063_contact_referral_source.sql",
+    "sha256": "0bb09afe516db3aaaa9fbb710ec281743fa53e4bf346b98ec7c0fca3922d27f4"
+  },
+  "064": {
+    "name": "064_explicit_api_grants.sql",
+    "sha256": "2d846dfab195306848183da37f10d4d823648c0c80e64f442953fe5eba941fc6"
+  },
+  "065": {
+    "name": "065_one_pending_wait_per_contact_step.sql",
+    "sha256": "692161136f6c4bb3d3da908d766b491d2dd01a2c73657e144b3edf91ed44850e"
+  },
+  "066": {
+    "name": "066_messages_agent_insert_only.sql",
+    "sha256": "a5020c9632220e70457531c3f519410c6c3afaf81694df10bd3a27cf95b3dd3d"
+  },
+  "067": {
+    "name": "067_whatsapp_config_identity_server_only.sql",
+    "sha256": "062883833b7aa220c8679c7c80a327b0d9c66f7bb4eaf87b8e2fa02562a5d2c6"
+  },
+  "068": {
+    "name": "068_deals_same_account_pipeline.sql",
+    "sha256": "ab83a1819719d405e72380139bf9e5db3a96161340727b515108605f732615e7"
+  },
+  "069": {
+    "name": "069_private_storage_buckets.sql",
+    "sha256": "1f1999d1e8d3214f95364dcd6640b7d9f62e4302cc79b6026bd0eb8cae8d6e42"
+  },
+  "070": {
+    "name": "070_whatsapp_config_app_secret_binding.sql",
+    "sha256": "5d0caf6ad7ac177a2bd064587d48e32e4cbf76f3ca8f9e41ee4c19f4621f7bcb"
+  },
+  "071": {
+    "name": "071_application_identity.sql",
+    "sha256": "62f5c1d1af48b125c05f66a6aac06d32ded3ef4f1daee56e25e57dfe2db29dfd"
+  },
+  "072": {
+    "name": "072_application_media.sql",
+    "sha256": "58f09e49c4151b89563c274b13f79d71363b75dd00a2906b6ce8e0d277f300f5"
+  },
+  "073": {
+    "name": "073_guard_application_media.sql",
+    "sha256": "ace1a55e3782f6bf457090263772ecb2135ae6bbf1a4c797bed6e4d4c3179dfa"
+  }
+}
